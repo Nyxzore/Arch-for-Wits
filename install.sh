@@ -62,19 +62,19 @@ sudo pacman -S --needed "${Packages[@]}"
 #android studio 
 #see https://developer.android.com/studio/archive for tar.gz redirect for various versions
 echo "Installing Android Studio"
-cd /opt
-curl -Lo android-studio.tar.gz https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3.1.2/android-studio-2025.3.1.2-linux.tar.gz
+curl -Lo /tmp/android-studio.tar.gz https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3.1.2/android-studio-2025.3.1.2-linux.tar.gz
 
-
-$android_studio_sha256 = "4fe7b7ac431e3e59452b72e13792ec3af7704bd849d195ba29fbbf9c54f5a246"
-if sha256sum -c "$android_studio_sha256 android-studio.tar.gz"; then
+android_studio_sha256 = "4fe7b7ac431e3e59452b72e13792ec3af7704bd849d195ba29fbbf9c54f5a246"
+if sha256sum -c "$android_studio_sha256 /tmp/android-studio.tar.gz"; then
     echo "sha256 match, setting up Android Studio"
-    tar -xzf android-studio.tar.gz
-    rm android-studio.tar.gz
+    tar -xzf /tmp/android-studio.tar.gz -C /opt
 else 
     echo "sha256 mismatch"
 fi
-cd 
+rm /tmp/android-studio.tar.gz
+
+#eclipse 
+echo "Installing Eclipse"
 
 
 
