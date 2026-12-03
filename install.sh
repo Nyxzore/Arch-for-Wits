@@ -61,9 +61,21 @@ sudo pacman -S --needed "${Packages[@]}"
 #Mobile Computing
 #android studio 
 #see https://developer.android.com/studio/archive for tar.gz redirect for various versions
+echo "Installing Android Studio"
+cd /opt
 curl -Lo android-studio.tar.gz https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3.1.2/android-studio-2025.3.1.2-linux.tar.gz
-#tar -xzf android-studio.tar.gz
-#cd android-studio
-#bash install.sh
-#cd ..
+
+
+$android_studio_sha256 = "4fe7b7ac431e3e59452b72e13792ec3af7704bd849d195ba29fbbf9c54f5a246"
+if sha256sum -c "$android_studio_sha256 android-studio.tar.gz"; then
+    echo "sha256 match, setting up Android Studio"
+    tar -xzf android-studio.tar.gz
+    rm android-studio.tar.gz
+else 
+    echo "sha256 mismatch"
+fi
+cd 
+
+
+
 
