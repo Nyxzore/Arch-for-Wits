@@ -84,17 +84,18 @@ else
 fi
 rm -f /tmp/android-studio.tar.gz
 
-#eclipse 
+#eclipse
 echo -e "\e[32mInstalling Eclipse\e[0m"
 eclipse_release="2026-09"
 eclipse_file="eclipse-java-${eclipse_release}-R-linux-gtk-x86_64.tar.gz"
-eclipse_path="/technology/epp/downloads/release/${eclipse_release}/R/${eclipse_file}"
+eclipse_url="https://download.eclipse.org/technology/epp/downloads/release/${eclipse_release}/R/${eclipse_file}"
 
-curl -fLo /tmp/eclipse.tar.gz "https://www.eclipse.org/downloads/download.php?file=${eclipse_path}&r=1"
-eclipse_sha512=$(curl -fsSL "https://www.eclipse.org/downloads/sums.php?file=${eclipse_path}&type=sha512" | awk '{print $1}')
-
-if echo "$eclipse_sha512  /tmp/eclipse.tar.gz" | sha512sum -c -; then
+if curl -fLo /tmp/eclipse.tar.gz "$eclipse_url" && \
+   eclipse_sha512=$(curl -fsSL "${eclipse_url}.sha512" | awk '{print $1}') && \
+   [[ -n "$eclipse_sha512" ]] && \
+   echo "$eclipse_sha512  /tmp/eclipse.tar.gz" | sha512sum -c -; then
     echo "sha512 match, setting up Eclipse"
+    sudo rm -rf /opt/eclipse
     sudo tar -xzf /tmp/eclipse.tar.gz -C /opt
     mkdir -p ~/.local/share/applications
     cat << 'EOF' > ~/.local/share/applications/eclipse.desktop
@@ -107,7 +108,7 @@ Terminal=false
 Categories=Development;IDE;
 EOF
 else
-    echo -e "\e[31msha512 mismatch\e[0m"
+    echo -e "\e[31mEclipse download or sha512 mismatch\e[0m"
 fi
 rm -f /tmp/eclipse.tar.gz
 
