@@ -62,7 +62,7 @@ sudo pacman -S --needed "${Packages[@]}"
 #android studio 
 #see https://developer.android.com/studio/  archive for tar.gz redirect for various versions
 echo -e "\e[32mInstalling Android Studio\e[0m"
-download_link="https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3.1.2/android-studio-2025.3.1.2-linux.tar.gz"
+download_link="https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3.1.3/android-studio-2025.3.1.3-linux.tar.gz"
 curl -Lo /tmp/android-studio.tar.gz "$download_link"
 
 android_studio_sha256="4fe7b7ac431e3e59452b72e13792ec3af7704bd849d195ba29fbbf9c54f5a246"
@@ -90,12 +90,11 @@ eclipse_release="2026-09"
 eclipse_file="eclipse-java-${eclipse_release}-R-linux-gtk-x86_64.tar.gz"
 eclipse_path="/technology/epp/downloads/release/${eclipse_release}/R/${eclipse_file}"
 
-curl -fLo /tmp/eclipse.tar.gz "https://www.eclipse.org/downloads/download.php?file=${eclipse_path}&r=1"
+curl -Lo /tmp/eclipse.tar.gz "https://www.eclipse.org/downloads/download.php?file=${eclipse_path}&r=1"
 eclipse_sha512=$(curl -fsSL "https://www.eclipse.org/downloads/sums.php?file=${eclipse_path}&type=sha512" | awk '{print $1}')
 
 if echo "$eclipse_sha512  /tmp/eclipse.tar.gz" | sha512sum -c -; then
     echo "sha512 match, setting up Eclipse"
-    sudo rm -rf /opt/eclipse
     sudo tar -xzf /tmp/eclipse.tar.gz -C /opt
     mkdir -p ~/.local/share/applications
     cat << 'EOF' > ~/.local/share/applications/eclipse.desktop
@@ -111,7 +110,6 @@ else
     echo -e "\e[31msha512 mismatch\e[0m"
 fi
 rm -f /tmp/eclipse.tar.gz
-
 
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
