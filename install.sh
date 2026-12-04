@@ -69,8 +69,8 @@ echo -e "\e[32mInstalling required packages\e[0m"
 sudo pacman -Syu --needed "${Packages[@]}"
 
 #pgsql
-initdb
-systemctl enable --now postgresql
+sudo -iu postgres initdb --locale=C.UTF-8 --encoding=UTF8 -D /var/lib/postgres/data --data-checksums
+
 
 #Mobile Computing
 #android studio 
