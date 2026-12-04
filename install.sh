@@ -1,6 +1,8 @@
 #!/bin/bash
 #install script for students setting up arch for wits
 
+trap 'rm -f android-studio.tar.gz eclipse.tar.gz' EXIT
+
 if [[ $EUID -eq 0 ]]; then
    echo "This script must not be run as root" 
    exit 1
@@ -14,6 +16,7 @@ Packages=(
     base-devel
     curl
     openssh
+    unzip
 
     noto-fonts 
     noto-fonts-emoji 
@@ -22,6 +25,9 @@ Packages=(
 
     pipewire 
     pipewire-jack
+    wireplumber 
+    pipewire-pulse 
+    pipewire-alsa
 
     #-------------------------First Year------------------------------
     #Introduction to algorithms and programming
@@ -31,6 +37,7 @@ Packages=(
 
     python 
     gcc
+    gdb
 
     #Basic computer orginastion
 
@@ -68,9 +75,12 @@ Packages=(
 echo -e "\e[32mInstalling required packages\e[0m"
 sudo pacman -Syu --needed "${Packages[@]}"
 
-#pgsql
-sudo -iu postgres initdb --locale=C.UTF-8 --encoding=UTF8 -D /var/lib/postgres/data --data-checksums
-
+#pgsql https://wiki.archlinux.org/title/PostgreSQL
+if [[ ! -d /var/lib/postgres/data/base ]]; then
+    sudo -iu postgres initdb -D /var/lib/postgres/data --data-checksums
+fi
+sudo systemctl enable --now postgresql
+sudo -iu postgres createuser -s "$USER" 2>/dev/null || true
 
 #Mobile Computing
 #android studio 
@@ -80,23 +90,24 @@ download_link="https://redirector.gvt1.com/edgedl/android/studio/ide-zips/2025.3
 curl -fLo android-studio.tar.gz "$download_link"
 
 android_studio_sha256="4fe7b7ac431e3e59452b72e13792ec3af7704bd849d195ba29fbbf9c54f5a246"
-if echo "$android_studio_sha256  /android-studio.tar.gz" | sha256sum -c -; then
+if echo "$android_studio_sha256  android-studio.tar.gz" | sha256sum -c -; then
     echo "sha256 match, setting up Android Studio"
+    mkdir -p ~/.local/opt
     tar -xzf android-studio.tar.gz -C ~/.local/opt
     mkdir -p ~/.local/share/applications
-    cat << 'EOF' > ~/.local/share/applications/android-studio.desktop
+    cat << EOF > $HOME/.local/share/applications/android-studio.desktop
 [Desktop Entry]
 Type=Application
 Name=Android Studio
-Exec=~/.local/opt/android-studio/bin/studio.sh
-Icon=~/.local/opt/android-studio/bin/studio.svg
+Exec=$HOME/.local/opt/android-studio/bin/studio.sh
+Icon=$HOME/.local/opt/android-studio/bin/studio.svg
 Terminal=false
 Categories=Development;IDE;
 EOF
 else 
     echo -e "\e[31mandroid-studio sha256 mismatch\e[0m"
 fi
-rm -f /android-studio.tar.gz
+rm -f android-studio.tar.gz
 
 #eclipse
 echo -e "\e[32mInstalling Eclipse\e[0m"
@@ -104,19 +115,20 @@ eclipse_release="2026-09"
 eclipse_file="eclipse-java-${eclipse_release}-R-linux-gtk-x86_64.tar.gz"
 eclipse_url="https://download.eclipse.org/technology/epp/downloads/release/${eclipse_release}/R/${eclipse_file}"
 
-if curl -fLo /eclipse.tar.gz "$eclipse_url" && \
+if curl -fLo eclipse.tar.gz "$eclipse_url" && \
    eclipse_sha512=$(curl -fsSL "${eclipse_url}.sha512" | awk '{print $1}') && \
    [[ -n "$eclipse_sha512" ]] && \
-   echo "$eclipse_sha512  /eclipse.tar.gz" | sha512sum -c -; then
+   echo "$eclipse_sha512  eclipse.tar.gz" | sha512sum -c -; then
     echo "sha512 match, setting up Eclipse"
+    mkdir -p ~/.local/opt
     tar -xzf eclipse.tar.gz -C ~/.local/opt
     mkdir -p ~/.local/share/applications
-    cat << 'EOF' > ~/.local/share/applications/eclipse.desktop
+    cat << EOF > $HOME/.local/share/applications/eclipse.desktop
 [Desktop Entry]
 Type=Application
 Name=Eclipse IDE
-Exec=~/.local/opt/eclipse/eclipse
-Icon=~/.local/opt/eclipse/icon.xpm
+Exec=$HOME/.local/opt/eclipse/eclipse
+Icon=$HOME/.local/opt/eclipse/icon.xpm
 Terminal=false
 Categories=Development;IDE;
 EOF
