@@ -22,7 +22,6 @@ Packages=(
 
     pipewire 
     pipewire-jack
-    f 
 
     #-------------------------First Year------------------------------
     #Introduction to algorithms and programming
