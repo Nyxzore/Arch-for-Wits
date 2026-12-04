@@ -76,7 +76,7 @@ echo -e "\e[32mInstalling required packages\e[0m"
 sudo pacman -Syu --needed "${Packages[@]}"
 
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
-if [[ ! -d /var/lib/postgres/data/base ]]; then
+if sudo -u postgres test ! -d /var/lib/postgres/data/base; then
     sudo -iu postgres initdb -D /var/lib/postgres/data --data-checksums
 fi
 sudo systemctl enable --now postgresql
@@ -139,6 +139,3 @@ rm -f eclipse.tar.gz
 
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
-
-sleep 3s
-start-hyprland
