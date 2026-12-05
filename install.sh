@@ -8,6 +8,8 @@ if [[ $EUID -eq 0 ]]; then
    exit 1
 fi
 
+mkdir -p $HOME/.config
+
 Packages=(
     #System packages
     hyprland
@@ -21,6 +23,7 @@ Packages=(
     noto-fonts 
     noto-fonts-emoji 
     fastfetch
+    imagemagick
     firefox
 
     pipewire 
@@ -36,6 +39,7 @@ Packages=(
     vim
 
     python 
+    python-pip
     gcc
     gdb
 
@@ -60,6 +64,7 @@ Packages=(
     bind
     tcpdump
     net-tools
+    wireshark-qt
 
     #Analysis of Algorithms
     
@@ -71,9 +76,23 @@ Packages=(
     #Mathematical Methods and Modelling(I|II)
 
     #Mechanics(I|II)
+
+    #-------------------------Mathematics------------------------------
+    #Introduction to Statistics
+    r
 ) 
 echo -e "\e[32mInstalling required packages\e[0m"
-sudo pacman -Syu --needed "${Packages[@]}"
+if ! sudo pacman -Syu --needed "${Packages[@]}"; then
+    echo -e "\e[31mPackage installation failed. Aborting.\e[0m"
+    exit 1
+fi
+
+echo -e "\e[32mfastfetch setup\e[0m"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+mkdir -p "$HOME/.config/fastfetch"
+cp "$SCRIPT_DIR/fastfetch.jsonc" "$SCRIPT_DIR/fastfetch_image.png" "$HOME/.config/fastfetch/"
+
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
@@ -142,5 +161,6 @@ fi
 rm -f eclipse.tar.gz
 fi
 
+#wallpaper
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
