@@ -9,7 +9,7 @@ if [[ $EUID -eq 0 ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
-cd "$SCRIPT_DIR" || echo "\[e31m Couldn not find install.sh \[e31m" && exit 1 
+cd "$SCRIPT_DIR" || { echo -e "\e[31mCould not change to script directory\e[0m"; exit 1; }
 
 Packages=(
     #System packages
