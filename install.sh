@@ -91,7 +91,10 @@ if ! sudo pacman -Syu --needed "${Packages[@]}"; then
 fi
 
 echo -e "\e[32mfastfetch setup\e[0m"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
+mkdir -p "$HOME/.config/fastfetch" "$HOME/.config/hypr"
+cp -f "$SCRIPT_DIR/fastfetch.jsonc" "$SCRIPT_DIR/fastfetch_image.png" "$HOME/.config/fastfetch/"
+cp -f "$SCRIPT_DIR/hyprland.lua" "$HOME/.config/hypr/" || exit 1
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
