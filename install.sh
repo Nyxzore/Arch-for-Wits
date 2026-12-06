@@ -8,7 +8,8 @@ if [[ $EUID -eq 0 ]]; then
    exit 1
 fi
 
-mkdir -p $HOME/.config
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
+cd SCRIPT_DIR
 
 Packages=(
     #System packages
@@ -23,6 +24,11 @@ Packages=(
     openssh
     unzip
     meson
+    luciole
+    cpio
+    pkgconf
+    quickshell
+
 
     noto-fonts 
     noto-fonts-emoji 
@@ -93,15 +99,21 @@ if ! sudo pacman -Syu --needed "${Packages[@]}"; then
     exit 1
 fi
 
-#plugins
-if hyprpm list | grep -q hyprexpo; then
-hyprpm add https://github.com/sandwichfarm/hyprexpo
-hyprm enable hyprexpo
-fi
-hyprpm update
-hyprpm reload -n
 
-#wallpaper picker
+#plugins
+hyprpm update
+if ! hyprpm list | grep -q hyprexpo; then
+hyprpm add https://github.com/sandwichfarm/hyprexpo
+hyprpm enable hyprexpo
+fi
+
+if [[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]]; then
+    hyprpm reload -n
+fi
+
+#wallpaper picker https://github.com/dhrruvsharma/qs-wallpaperpicker.git
+mkdir -p $HOME/Pictures/wallpapers
+
 echo -e "\e[32mInstalling qs-wallpaperpicker\e[0m"
 if [[ ! -d "$HOME/.config/qs-wallpaperpicker" ]]; then
     git clone https://github.com/dhrruvsharma/qs-wallpaperpicker.git "$HOME/.config/qs-wallpaperpicker"
@@ -117,10 +129,10 @@ fi
 
 ##fastfetch
 echo -e "\e[32mfastfetch setup\e[0m"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
+
 mkdir -p "$HOME/.config/fastfetch" "$HOME/.config/hypr"
-cp -f "$SCRIPT_DIR/fastfetch.jsonc" "$SCRIPT_DIR/fastfetch_image.png" "$HOME/.config/fastfetch/"
-cp -f "$SCRIPT_DIR/hyprland.lua" "$HOME/.config/hypr/" || exit 1
+cp -f "$/fastfetch.jsonc" "/fastfetch_image.png" "$HOME/.config/fastfetch/"
+cp -f "$/hyprland.lua" "$HOME/.config/hypr/"
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
@@ -190,7 +202,7 @@ fi
 rm -f eclipse.tar.gz
 fi
 
-#wallpaper
+
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
 
