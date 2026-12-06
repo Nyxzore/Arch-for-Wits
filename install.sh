@@ -28,6 +28,7 @@ Packages=(
     noto-fonts-emoji 
     fastfetch
     imagemagick
+    matugen
     firefox
 
     pipewire 
@@ -100,6 +101,21 @@ fi
 hyprpm update
 hyprpm reload -n
 
+#wallpaper picker
+echo -e "\e[32mInstalling qs-wallpaperpicker\e[0m"
+if [[ ! -d "$HOME/.config/qs-wallpaperpicker" ]]; then
+    git clone https://github.com/dhrruvsharma/qs-wallpaperpicker.git "$HOME/.config/qs-wallpaperpicker"
+else
+    git -C "$HOME/.config/qs-wallpaperpicker" pull --ff-only
+fi
+bash "$HOME/.config/qs-wallpaperpicker/install.sh"
+
+# Ensure ~/.local/bin is in PATH on fresh Arch installs so Hyprland finds qs-wallpaperpicker
+if ! grep -q '\.local/bin' "$HOME/.bashrc" 2>/dev/null; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
+fi
+
+##fastfetch
 echo -e "\e[32mfastfetch setup\e[0m"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
 mkdir -p "$HOME/.config/fastfetch" "$HOME/.config/hypr"
