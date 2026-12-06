@@ -10,6 +10,8 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
 cd "$SCRIPT_DIR" || { echo -e "\e[31mCould not change to script directory\e[0m"; exit 1; }
+LOG_FILE="$HOME/wits-install.txt"
+exec > >(tee "$LOG_FILE") 2>&1
 
 Packages=(
     #System packages
