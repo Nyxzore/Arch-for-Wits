@@ -13,6 +13,8 @@ mkdir -p $HOME/.config
 Packages=(
     #System packages
     hyprland
+    hyprpicker
+    hyprshot
     kitty
     wofi
     base-devel
@@ -47,6 +49,7 @@ Packages=(
 
     #Introduction to data structures and algorithms 
     qtcreator 
+    qt6-multimedia-ffmpeg
     make 
     cmake
 
@@ -91,8 +94,9 @@ echo -e "\e[32mfastfetch setup\e[0m"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 mkdir -p "$HOME/.config/fastfetch"
+mkdir "$HOME/.config/hypr"
 cp "$SCRIPT_DIR/fastfetch.jsonc" "$SCRIPT_DIR/fastfetch_image.png" "$HOME/.config/fastfetch/"
-
+cp "$SCRIPT_DIR/hyprland.lua" "$HOME/.config/hypr/"
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
@@ -164,3 +168,5 @@ fi
 #wallpaper
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
+
+#hyprexpo
