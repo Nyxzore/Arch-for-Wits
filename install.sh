@@ -9,7 +9,7 @@ if [[ $EUID -eq 0 ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
-cd SCRIPT_DIR
+cd "$SCRIPT_DIR" || echo "\[e31m Couldn not find install.sh \[e31m" && exit 1 
 
 Packages=(
     #System packages
@@ -131,8 +131,8 @@ fi
 echo -e "\e[32mfastfetch setup\e[0m"
 
 mkdir -p "$HOME/.config/fastfetch" "$HOME/.config/hypr"
-cp -f "$/fastfetch.jsonc" "/fastfetch_image.png" "$HOME/.config/fastfetch/"
-cp -f "$/hyprland.lua" "$HOME/.config/hypr/"
+cp -f fastfetch.jsonc fastfetch_image.png "$HOME/.config/fastfetch/"
+cp -f hyprland.lua "$HOME/.config/hypr/"
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
