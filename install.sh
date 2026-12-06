@@ -93,18 +93,14 @@ fi
 echo -e "\e[32mfastfetch setup\e[0m"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-mkdir -p "$HOME/.config/fastfetch"
-mkdir "$HOME/.config/hypr"
-cp "$SCRIPT_DIR/fastfetch.jsonc" "$SCRIPT_DIR/fastfetch_image.png" "$HOME/.config/fastfetch/"
-cp "$SCRIPT_DIR/hyprland.lua" "$HOME/.config/hypr/"
-
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
-if sudo -u postgres test ! -d /var/lib/postgres/data/base; then
-    sudo -iu postgres initdb -D /var/lib/postgres/data --data-checksums
+if sudo test ! -f /var/lib/postgres/data/PG_VERSION; then
+    sudo -iu postgres initdb --locale=C.UTF-8 -E UTF8 -D /var/lib/postgres/data --data-checksums --auth-local=peer --auth-host=scram-sha-256
 fi
 sudo systemctl enable --now postgresql
 sudo -iu postgres createuser -s "$USER" 2>/dev/null || true
+sudo -iu postgres createdb -O "$USER" "$USER" 2>/dev/null || true
 
 #Mobile Computing
 #android studio 
