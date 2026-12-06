@@ -113,6 +113,7 @@ fi
 
 #wallpaper picker https://github.com/dhrruvsharma/qs-wallpaperpicker.git
 mkdir -p $HOME/Pictures/wallpapers
+cp "wallpaper.png" "$HOME/Pictures/wallpapers"
 
 echo -e "\e[32mInstalling qs-wallpaperpicker\e[0m"
 if [[ ! -d "$HOME/.config/qs-wallpaperpicker" ]]; then
