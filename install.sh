@@ -15,12 +15,14 @@ Packages=(
     hyprland
     hyprpicker
     hyprshot
+    hyprpm
     kitty
     wofi
     base-devel
     curl
     openssh
     unzip
+    meson
 
     noto-fonts 
     noto-fonts-emoji 
@@ -89,6 +91,14 @@ if ! sudo pacman -Syu --needed "${Packages[@]}"; then
     echo -e "\e[31mPackage installation failed. Aborting.\e[0m"
     exit 1
 fi
+
+#plugins
+if hyprpm list | grep -q hyprexpo; then
+hyprpm add https://github.com/sandwichfarm/hyprexpo
+hyprm enable hyprexpo
+fi
+hyprpm update
+hyprpm reload -n
 
 echo -e "\e[32mfastfetch setup\e[0m"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" 
