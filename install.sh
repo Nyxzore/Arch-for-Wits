@@ -30,6 +30,8 @@ Packages=(
     cpio
     pkgconf
     quickshell
+    brightnessctl
+    xdg-desktop-portal-hyprland #screen sharing
 
 
     noto-fonts 
@@ -208,5 +210,3 @@ fi
 
 echo -e "\e[32mWelcome to Computer Science!\e[0m"
 echo -e "\e[32mIf you encountered errors(red messages) while running the script feel free to contact 2950668@students.wits.ac.za\e[0m"
-
-#hyprexpo
