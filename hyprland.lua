@@ -43,6 +43,15 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs-wallpaperpicker")
     hl.exec_cmd("hyprpm reload -n")
+
+    local home = os.getenv("HOME")
+    local done = io.open(home .. "/.local/state/a4w-plugins-done", "r")
+    if done then
+        done:close()
+        hl.exec_cmd("hyprpm reload -n")
+    else
+        hl.exec_cmd("kitty --title a4w-setup -e " .. home .. "/.local/bin/a4w-first-login")
+    end
 end)
 
 
@@ -241,17 +250,21 @@ hl.config({
 local mainMod = "ALT"
 
 -- Core Apps & Window Controls
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("kitty"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 
 -- Utilities
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
 
 -- Hyprexpo Binds
-hl.bind(mainMod .. " + tab", function() hl.plugin.hyprexpo.expo("toggle") end)
+hl.bind(mainMod .. " + tab", function()
+    if hl.plugin and hl.plugin.hyprexpo then
+        hl.plugin.hyprexpo.expo("toggle")
+    end
+end)
 
 -- Focus Movement
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

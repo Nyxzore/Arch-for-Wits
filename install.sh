@@ -105,15 +105,24 @@ fi
 
 
 #plugins
-hyprpm update
-if ! hyprpm list | grep -q hyprexpo; then
-hyprpm add https://github.com/sandwichfarm/hyprexpo
-hyprpm enable hyprexpo
-fi
+mkdir -p "$HOME/.local/bin"
 
-if [[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]]; then
-    hyprpm reload -n
+cat << 'EOF' > "$HOME/.local/bin/a4w-first-login"
+#!/bin/bash
+echo -e "\e[32mSetting up Hyprland plugins (one time only)\e[0m"
+if hyprpm update &&
+   { hyprpm list | grep -q hyprexpo || hyprpm add https://github.com/sandwichfarm/hyprexpo; } &&
+   hyprpm enable hyprexpo &&
+   hyprpm reload -n; then
+    mkdir -p "$HOME/.local/state"
+    touch "$HOME/.local/state/a4w-plugins-done"
+    echo -e "\e[32mDone! ALT+Tab now opens the workspace overview.\e[0m"
+else
+    echo -e "\e[31mPlugin setup failed. It will try again on your next login.\e[0m"
 fi
+read -rp "Press Enter to close"
+EOF
+chmod +x "$HOME/.local/bin/a4w-first-login"
 
 #wallpaper picker https://github.com/dhrruvsharma/qs-wallpaperpicker.git
 mkdir -p $HOME/Pictures/wallpapers
