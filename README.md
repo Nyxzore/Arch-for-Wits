@@ -13,7 +13,7 @@ git clone https://github.com/Nyxzore/Arch-for-Wits
 ```
 
 ```sh
-bash /Arch-for-Wits/install.sh
+bash Arch-for-Wits/install.sh
 ```
 
 If you run into issues during this setup contact 2950668@students.wits.ac.za with subject Arch-for-Wits
