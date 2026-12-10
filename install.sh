@@ -15,10 +15,16 @@ exec > >(tee "$LOG_FILE") 2>&1
 
 Packages=(
     #System packages
+    sof-firmware
+
     hyprland
     hyprpicker
     hyprshot
     hyprpm
+    hyprlock
+    hypridle
+    hyprpolkitagent #passwds
+
     kitty
     wofi
     base-devel
@@ -26,13 +32,13 @@ Packages=(
     openssh
     unzip
     meson
-    luciole
+    luciole #file manager
+    xdg-desktop-portal-gtk
+    xdg-desktop-portal-hyprland #screen sharing
     cpio
     pkgconf
     quickshell
     brightnessctl
-    xdg-desktop-portal-hyprland #screen sharing
-
 
     noto-fonts 
     noto-fonts-emoji 
@@ -140,6 +146,14 @@ bash "$HOME/.config/qs-wallpaperpicker/install.sh"
 if ! grep -q '\.local/bin' "$HOME/.bashrc" 2>/dev/null; then
     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.bashrc"
 fi
+
+# file picker (Luciole)
+mkdir -p "$HOME/.config/xdg-desktop-portal"
+cat << 'EOF' > "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.FileChooser=luciole;gtk
+EOF
 
 ##fastfetch
 echo -e "\e[32mfastfetch setup\e[0m"
