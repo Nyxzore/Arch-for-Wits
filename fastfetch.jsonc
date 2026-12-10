@@ -11,9 +11,29 @@
       "right": 4
     }
   },
+  // Colours 17-19 are kitty palette slots that matugen sets from the wallpaper
+  // (~/.cache/matugen/kitty-colors.conf), so fastfetch follows the wallpaper too.
+  "display": {
+    "separator": ": ",
+    "color": {
+      "keys": "38;5;17",
+      "separator": "white"
+    }
+  },
   "modules": [
-    "title",
-    "separator",
+    {
+      "type": "title",
+      "color": {
+        "user": "38;5;17",
+        "at": "white",
+        "host": "38;5;18"
+      }
+    },
+    {
+      "type": "separator",
+      "string": "-",
+      "outputColor": "38;5;19"
+    },
     "os",
     "host",
     "kernel",

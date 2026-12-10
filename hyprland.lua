@@ -42,16 +42,12 @@ local menu        = "wofi --show drun"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs-wallpaperpicker")
-    hl.exec_cmd("hyprpm reload -n")
 
+    -- Load plugins. hyprpm reload exits with an error when plugins aren't built yet
+    -- (first login) or were built for an older Hyprland (after an update), so only
+    -- then open the setup window, which runs hyprpm update and rebuilds them.
     local home = os.getenv("HOME")
-    local done = io.open(home .. "/.local/state/a4w-plugins-done", "r")
-    if done then
-        done:close()
-        hl.exec_cmd("hyprpm reload -n")
-    else
-        hl.exec_cmd("kitty --title a4w-setup -e " .. home .. "/.local/bin/a4w-first-login")
-    end
+    hl.exec_cmd("hyprpm reload -n || kitty --title a4w-setup -e " .. home .. "/.local/bin/a4w-first-login")
 end)
 
 
@@ -61,6 +57,10 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+-- Java apps (Android Studio, Eclipse) show blank grey windows on tiling
+-- window managers without this (see the Arch Wiki "Android" page)
+hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
 
 -----------------------

@@ -109,19 +109,41 @@ if ! sudo pacman -Syu --needed "${Packages[@]}"; then
     exit 1
 fi
 
+#wireshark: only root and the wireshark group may capture packets (takes effect after logging in again)
+sudo usermod -aG wireshark "$USER"
+
+#firefox: use the Luciole file picker (system-wide policy; "default" so students can still change it)
+#never overwrite a policies.json someone already made
+if [[ ! -f /etc/firefox/policies/policies.json ]]; then
+    sudo mkdir -p /etc/firefox/policies
+    sudo tee /etc/firefox/policies/policies.json > /dev/null << 'EOF'
+{
+  "policies": {
+    "Preferences": {
+      "widget.use-xdg-desktop-portal.file-picker": {
+        "Value": 1,
+        "Status": "default",
+        "Type": "number"
+      }
+    }
+  }
+}
+EOF
+else
+    echo -e "\e[33m/etc/firefox/policies/policies.json already exists, not changing it\e[0m"
+fi
+
 
 #plugins
 mkdir -p "$HOME/.local/bin"
 
 cat << 'EOF' > "$HOME/.local/bin/a4w-first-login"
 #!/bin/bash
-echo -e "\e[32mSetting up Hyprland plugins (one time only)\e[0m"
+echo -e "\e[32mSetting up Hyprland plugins (first login and after Hyprland updates)\e[0m"
 if hyprpm update &&
    { hyprpm list | grep -q hyprexpo || hyprpm add https://github.com/sandwichfarm/hyprexpo; } &&
    hyprpm enable hyprexpo &&
    hyprpm reload -n; then
-    mkdir -p "$HOME/.local/state"
-    touch "$HOME/.local/state/a4w-plugins-done"
     echo -e "\e[32mDone! ALT+Tab now opens the workspace overview.\e[0m"
 else
     echo -e "\e[31mPlugin setup failed. It will try again on your next login.\e[0m"
@@ -134,13 +156,20 @@ chmod +x "$HOME/.local/bin/a4w-first-login"
 mkdir -p $HOME/Pictures/wallpapers
 cp "wallpaper.png" "$HOME/Pictures/wallpapers"
 
+#pinned to a tested commit: its install.sh runs sudo, so never run whatever is newest
+#to update: test a newer commit yourself, then change this hash
+qs_wallpaperpicker_commit="3cfae3517cc683133508d1a035eb8f3eb775126d"
 echo -e "\e[32mInstalling qs-wallpaperpicker\e[0m"
 if [[ ! -d "$HOME/.config/qs-wallpaperpicker" ]]; then
     git clone https://github.com/dhrruvsharma/qs-wallpaperpicker.git "$HOME/.config/qs-wallpaperpicker"
 else
-    git -C "$HOME/.config/qs-wallpaperpicker" pull --ff-only
+    git -C "$HOME/.config/qs-wallpaperpicker" fetch --quiet origin
 fi
-bash "$HOME/.config/qs-wallpaperpicker/install.sh"
+if git -C "$HOME/.config/qs-wallpaperpicker" checkout --quiet "$qs_wallpaperpicker_commit"; then
+    bash "$HOME/.config/qs-wallpaperpicker/install.sh"
+else
+    echo -e "\e[31mCould not check out the tested qs-wallpaperpicker version, skipping its install\e[0m"
+fi
 
 # Ensure ~/.local/bin is in PATH on fresh Arch installs so Hyprland finds qs-wallpaperpicker
 if ! grep -q '\.local/bin' "$HOME/.bashrc" 2>/dev/null; then
@@ -159,8 +188,27 @@ EOF
 echo -e "\e[32mfastfetch setup\e[0m"
 
 mkdir -p "$HOME/.config/fastfetch" "$HOME/.config/hypr"
-cp -f fastfetch.jsonc fastfetch_image.png "$HOME/.config/fastfetch/"
+#fastfetch only reads config.jsonc, so copy it under that name
+cp -f fastfetch.jsonc "$HOME/.config/fastfetch/config.jsonc"
+cp -f fastfetch_image.png "$HOME/.config/fastfetch/"
 cp -f hyprland.lua "$HOME/.config/hypr/"
+
+##matugen (colours from the wallpaper for Hyprland, kitty and fastfetch)
+echo -e "\e[32mmatugen setup\e[0m"
+mkdir -p "$HOME/.config/matugen" "$HOME/.cache/matugen"
+cp -r matugen/. "$HOME/.config/matugen/"
+
+#kitty loads the colours matugen writes (fastfetch uses them)
+mkdir -p "$HOME/.config/kitty"
+if ! grep -qs 'matugen/kitty-colors.conf' "$HOME/.config/kitty/kitty.conf"; then
+    echo 'include ~/.cache/matugen/kitty-colors.conf' >> "$HOME/.config/kitty/kitty.conf"
+fi
+
+#generate the colours once now, so the first login already matches the default wallpaper
+#--prefer picks a colour without asking (matugen otherwise prompts)
+if ! matugen image --prefer saturation "$HOME/Pictures/wallpapers/wallpaper.png"; then
+    echo -e "\e[31mCould not generate colours from the wallpaper (the default green will be used)\e[0m"
+fi
 
 echo -e "\e[32mSetting up pgsql\e[0m"
 #pgsql https://wiki.archlinux.org/title/PostgreSQL
