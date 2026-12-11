@@ -29,6 +29,7 @@ setup_wireshark           # lib/system.sh
 setup_firefox_policy
 
 deploy_dotfiles           # lib/desktop.sh
+setup_autostart
 
 setup_postgres            # lib/postgres.sh
 

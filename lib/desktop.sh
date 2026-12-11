@@ -13,3 +13,19 @@ deploy_dotfiles() {
     mkdir -p "$HOME/Pictures/wallpapers"
     cp "$REPO_DIR/assets/wallpaper.png" "$HOME/Pictures/wallpapers/"
 }
+
+setup_autostart() {
+    # No login screen is installed: logging in on the first text console (tty1) starts Hyprland.
+    # Other consoles (Ctrl+Alt+F2...) stay plain text logins, to fix things if Hyprland won't start.
+    # Start from Arch's default file if there is none, so ~/.bashrc still gets loaded
+    [[ -f "$HOME/.bash_profile" ]] || cp /etc/skel/.bash_profile "$HOME/.bash_profile"
+    if ! grep -q 'start-hyprland' "$HOME/.bash_profile"; then
+        cat << 'EOF' >> "$HOME/.bash_profile"
+
+# arch4wits: start the desktop after logging in on the first console
+if [[ -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
+    exec start-hyprland
+fi
+EOF
+    fi
+}
