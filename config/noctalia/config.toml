@@ -2,20 +2,21 @@
 # ~/.local/state/noctalia/settings.toml and win over this file.
 
 [theme]
-mode             = "dark"
-source           = "wallpaper" # colours follow the wallpaper
-wallpaper_scheme = "m3-content"
+mode           = "dark"
+source         = "custom"
+custom_palette = "Wits" # palettes/Wits.json: the colours wits.ac.za uses (blue, bronze, Faculty of Science blue)
 
 [theme.templates]
 enable_builtin_templates = true
-# hyprland: window borders; kitty: terminal colours (fastfetch uses them); luciole: file manager
-builtin_ids = ["hyprland", "kitty", "luciole"]
+# hyprland: window borders; kitty: terminal colours (fastfetch uses them); luciole: file manager;
+# gtk3/gtk4: GTK apps and dialogs
+builtin_ids = ["hyprland", "kitty", "luciole", "gtk3", "gtk4"]
 
 [wallpaper]
 directory = "~/Pictures/wallpapers"
 
 [wallpaper.default]
-path = "~/Pictures/wallpapers/wallpaper.png"
+path = "~/Pictures/wallpapers/great-hall-night.jpg"
 
 [shell]
 polkit_agent = true # password pop-ups for apps that need admin rights

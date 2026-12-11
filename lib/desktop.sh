@@ -1,5 +1,5 @@
-# Hyprland desktop: dotfiles and the default wallpaper
-# (Noctalia does wallpaper, colours, lock screen and idle itself, from config/noctalia/config.toml)
+# Hyprland desktop: dotfiles and the wallpapers
+# Wallpaper, colours, lock screen and idle: config/noctalia/config.toml
 
 deploy_dotfiles() {
     # config/ mirrors ~/.config: every file in it is copied to the same place there
@@ -9,9 +9,9 @@ deploy_dotfiles() {
         deploy_file "$src" "$HOME/.config/${src#"$REPO_DIR/config/"}"
     done < <(find "$REPO_DIR/config" -type f -print0)
 
-    # the folder Noctalia's wallpaper picker shows, with its first wallpaper (see config/noctalia/config.toml)
+    # the folder Noctalia's wallpaper picker (ALT+W) shows (see config/noctalia/config.toml)
     mkdir -p "$HOME/Pictures/wallpapers"
-    cp "$REPO_DIR/assets/wallpaper.png" "$HOME/Pictures/wallpapers/"
+    cp "$REPO_DIR"/assets/wallpapers/*.jpg "$HOME/Pictures/wallpapers/"
 }
 
 setup_autostart() {
@@ -27,5 +27,20 @@ if [[ -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
     exec start-hyprland
 fi
 EOF
+    fi
+}
+
+install_about() {
+    # "About Arch for Wits" in the app launcher: the disclaimer and credits, opened in a terminal
+    install -Dm644 "$REPO_DIR/CREDITS.md" "$HOME/.local/share/arch4wits/CREDITS.md"
+    write_desktop_entry arch4wits-about "About Arch for Wits" \
+        "kitty --title \"About Arch for Wits\" less $HOME/.local/share/arch4wits/CREDITS.md" \
+        help-about "Utility;"
+}
+
+setup_shell() {
+    # prompt and fastfetch live in ~/.config/arch4wits/bashrc (copied by deploy_dotfiles)
+    if ! grep -q 'arch4wits/bashrc' "$HOME/.bashrc" 2>/dev/null; then
+        printf '\n# Arch for Wits: prompt and fastfetch\n[[ -f ~/.config/arch4wits/bashrc ]] && . ~/.config/arch4wits/bashrc\n' >> "$HOME/.bashrc"
     fi
 }

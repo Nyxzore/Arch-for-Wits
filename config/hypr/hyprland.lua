@@ -5,8 +5,8 @@
 ---- MONITORS ----
 ------------------
 
--- Every screen: its own best resolution and refresh rate, placed and scaled automatically,
--- so it works on any student's laptop (see https://wiki.hypr.land/configuring/core/monitors/)
+-- Every screen: its preferred resolution and refresh rate, placed and scaled automatically
+-- (see https://wiki.hypr.land/configuring/core/monitors/)
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -42,6 +42,8 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- Adwaita comes with GTK; without a theme name apps fall back to the bare X11 cursor
+hl.env("XCURSOR_THEME", "Adwaita")
 
 -- Java apps (Android Studio, Eclipse) show blank grey windows on tiling
 -- window managers without this (see the Arch Wiki "Android" page)
@@ -52,12 +54,13 @@ hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Colours follow the wallpaper: Noctalia writes them to ~/.config/hypr/noctalia.lua.
--- That file doesn't exist before Noctalia's first start, so fall back to fixed green.
--- (The literal require("noctalia") also stops Noctalia appending its own unguarded copy.)
+-- Colours come from Noctalia's Wits palette, written to ~/.config/hypr/noctalia.lua.
+-- That file doesn't exist before Noctalia's first start, so fall back to the same colours here.
+-- Keep the exact text require("noctalia"): Noctalia's setup script looks for it and
+-- otherwise appends its own line, which breaks the fallback.
 local colors = {
-    border_active   = "rgb(196D19)",
-    border_inactive = "rgb(07160D)",
+    border_active   = "rgb(85714d)", -- Wits bronze
+    border_inactive = "rgb(002f4a)", -- Wits dark blue
     shadow          = "rgba(1a1a1aee)",
 }
 do
@@ -71,7 +74,7 @@ end
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 12,
 
         border_size = 2,
 
@@ -106,7 +109,7 @@ hl.config({
             vibrancy = 0.1696,
         },
 
-        -- Wobbly windows (new in 0.57): windows jelly-wobble when dragged.
+        -- Wobbly windows: windows jelly-wobble when dragged.
         -- Raise intensity for more wobble, damping to settle faster.
         wobble = {
             enabled   = true,

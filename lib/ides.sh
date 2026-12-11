@@ -17,15 +17,19 @@ install_eclipse() {
     local release="2026-09"
     local url="https://download.eclipse.org/technology/epp/downloads/release/${release}/R/eclipse-java-${release}-R-linux-gtk-x86_64.tar.gz"
     local dir="$HOME/.local/opt/eclipse"
-    local sha512
+    local sha512 icon
 
     info "Installing Eclipse"
-    [[ -x "$dir/eclipse" ]] && return 0
-    # Eclipse publishes the checksum next to the download
-    if ! sha512=$(curl --retry 3 --retry-delay 3 -fsSL "${url}.sha512" | awk '{print $1}'); then
-        error "Could not download the Eclipse checksum. Run the script again later to retry."
-        return 1
+    if [[ ! -x "$dir/eclipse" ]]; then
+        # Eclipse publishes the checksum next to the download
+        if ! sha512=$(curl --retry 3 --retry-delay 3 -fsSL "${url}.sha512" | awk '{print $1}'); then
+            error "Could not download the Eclipse checksum. Run the script again later to retry."
+            return 1
+        fi
+        install_tarball "Eclipse" "$url" sha512 "$sha512" || return 1
     fi
-    install_tarball "Eclipse" "$url" sha512 "$sha512" &&
-        write_desktop_entry eclipse "Eclipse IDE" "$dir/eclipse" "$dir/icon.xpm"
+
+    # app launchers can't show the top-level icon.xpm; the PNG sits in a versioned plugin folder
+    icon=$(compgen -G "$dir/plugins/org.eclipse.platform_*/eclipse256.png" | head -1)
+    write_desktop_entry eclipse "Eclipse IDE" "$dir/eclipse" "${icon:-$dir/icon.xpm}"
 }

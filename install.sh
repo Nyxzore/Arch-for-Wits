@@ -30,6 +30,8 @@ setup_firefox_policy
 
 deploy_dotfiles           # lib/desktop.sh
 setup_autostart
+setup_shell
+install_about
 
 setup_postgres            # lib/postgres.sh
 

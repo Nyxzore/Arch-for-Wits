@@ -13,6 +13,7 @@ xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland # screen sharing
 
 noto-fonts
+ttf-jetbrains-mono-nerd # terminal font, with the icons fastfetch uses
 noto-fonts-emoji
 fastfetch
 firefox

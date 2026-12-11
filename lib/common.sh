@@ -50,7 +50,7 @@ install_tarball() {
     done
 }
 
-# write_desktop_entry <id> <name> <exec path> <icon path>
+# write_desktop_entry <id> <name> <exec command> <icon> [categories]
 write_desktop_entry() {
     mkdir -p "$HOME/.local/share/applications"
     cat << EOF > "$HOME/.local/share/applications/$1.desktop"
@@ -60,6 +60,6 @@ Name=$2
 Exec=$3
 Icon=$4
 Terminal=false
-Categories=Development;IDE;
+Categories=${5:-Development;IDE;}
 EOF
 }
