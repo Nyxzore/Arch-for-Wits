@@ -5,25 +5,13 @@
 ---- MONITORS ----
 ------------------
 
+-- Every screen: its own best resolution and refresh rate, placed and scaled automatically,
+-- so it works on any student's laptop (see https://wiki.hypr.land/configuring/core/monitors/)
 hl.monitor({
-    output   = "eDP-1",
-    mode     = "1920x1080@60",
+    output   = "",
+    mode     = "preferred",
     position = "auto",
-    scale    = 1,
-})
-
-hl.monitor({
-    output   = "HDMI-A-1",
-    mode     = "1920x1080@60",
-    position = "auto",
-    scale    = 1,
-})
-
-hl.monitor({
-    output    = "DVI-I-1",
-    mode      = "1366x768@60",
-    position  = "-1080x0",
-    scale     = 1
+    scale    = "auto",
 })
 
 
@@ -33,7 +21,8 @@ hl.monitor({
 
 local terminal    = "kitty"
 local fileManager = "luciole"
-local menu        = "wofi --show drun"
+local noctalia    = "noctalia msg " -- the shell's command interface, e.g. noctalia msg --help
+local menu        = noctalia .. "panel-toggle launcher"
 
 
 -------------------
@@ -41,17 +30,9 @@ local menu        = "wofi --show drun"
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("qs-wallpaperpicker")
-
-    -- password pop-up for apps that need admin rights, and idle -> lock/screen off/suspend
-    hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("hypridle")
-
-    -- Load plugins. hyprpm reload exits with an error when plugins aren't built yet
-    -- (first login) or were built for an older Hyprland (after an update), so only
-    -- then open the setup window, which runs hyprpm update and rebuilds them.
-    local home = os.getenv("HOME")
-    hl.exec_cmd("hyprpm reload -n || kitty --title a4w-setup -e " .. home .. "/.local/bin/a4w-first-login")
+    -- bar, wallpaper, notifications, lock screen, idle and password pop-ups
+    -- (settings in ~/.config/noctalia/config.toml)
+    hl.exec_cmd("noctalia")
 end)
 
 
@@ -62,13 +43,6 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- install.sh puts qs-wallpaperpicker in ~/.local/bin; make sure Hyprland finds it however
--- it was started (not only from a bash login that read ~/.bashrc)
-local local_bin = os.getenv("HOME") .. "/.local/bin"
-if not (":" .. (os.getenv("PATH") or "") .. ":"):find(":" .. local_bin .. ":", 1, true) then
-    hl.env("PATH", local_bin .. ":" .. (os.getenv("PATH") or "/usr/local/bin:/usr/bin"))
-end
-
 -- Java apps (Android Studio, Eclipse) show blank grey windows on tiling
 -- window managers without this (see the Arch Wiki "Android" page)
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
@@ -78,21 +52,19 @@ hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Colours follow the wallpaper: qs-wallpaperpicker runs matugen on each new
--- wallpaper, which writes this file (template in ~/.config/matugen) and reloads
--- Hyprland. Falls back to the old fixed green palette if it's missing.
+-- Colours follow the wallpaper: Noctalia writes them to ~/.config/hypr/noctalia.lua.
+-- That file doesn't exist before Noctalia's first start, so fall back to fixed green.
+-- (The literal require("noctalia") also stops Noctalia appending its own unguarded copy.)
 local colors = {
     border_active   = "rgb(196D19)",
     border_inactive = "rgb(07160D)",
     shadow          = "rgba(1a1a1aee)",
-    expo_bg         = "rgb(111111)",
-    expo_active     = "rgb(196D19)",
-    expo_inactive   = "rgb(07160D)",
 }
 do
-    local ok, generated = pcall(dofile, os.getenv("HOME") .. "/.cache/matugen/hypr-colors.lua")
-    if ok and type(generated) == "table" then
-        for k, v in pairs(generated) do colors[k] = v end
+    local ok, theme = pcall(function() return require("noctalia") end)
+    if ok and type(theme) == "table" and theme.colors then
+        colors.border_active   = theme.colors.primary
+        colors.border_inactive = theme.colors.surface
     end
 end
 
@@ -175,17 +147,14 @@ hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 4,    bezier = "e
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4,    bezier = "easeOutQuint",  style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
 
--- Layout configurations
+-- Layout and misc
 hl.config({
     dwindle = {
         preserve_split = true,
     },
-    master = {
-        new_status = "master",
-    },
     misc = {
         -- No built-in anime wallpaper/logo flashing at login before
-        -- qs-wallpaperpicker draws the real one: just this plain colour.
+        -- Noctalia draws the real one: just this plain colour.
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         background_color        = 0x000000,
@@ -220,39 +189,6 @@ hl.gesture({
     action    = "workspace",
 })
 
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
-
------------------
----- PLUGINS ----
------------------
-
--- Plugins are managed and reloaded via hyprpm in autostart
-
-hl.config({
-    plugin = {
-        hyprexpo = {
-            columns          = 3,
-            gaps_in          = 5,
-            gaps_out         = 0,
-            bg_col           = colors.expo_bg,
-            workspace_method = "first 1",
-
-            -- Numbering off
-            label_enable = 0,
-
-            -- Selected / non-selected tile colors, from the wallpaper (see above)
-            border_color_current = colors.expo_active,  -- selected
-            border_color_focus   = colors.expo_active,  -- keyboard-selected
-            border_color_hover   = colors.expo_active,  -- mouse-hovered
-            border_color         = colors.expo_inactive, -- non-selected
-        },
-    },
-})
-
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -270,12 +206,10 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
 
--- Hyprexpo Binds
-hl.bind(mainMod .. " + tab", function()
-    if hl.plugin and hl.plugin.hyprexpo then
-        hl.plugin.hyprexpo.expo("toggle")
-    end
-end)
+-- Window switcher: hold ALT, press Tab to step through windows, release to pick
+-- ("hold": a quick tap jumps straight back to the previous window)
+hl.bind(mainMod .. " + tab",         hl.dsp.exec_cmd(noctalia .. "window-switcher hold"))
+hl.bind(mainMod .. " + SHIFT + tab", hl.dsp.exec_cmd(noctalia .. "window-switcher hold reverse"))
 
 -- Focus Movement
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -302,11 +236,12 @@ hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
---wallpaper
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs-wallpaperpicker toggle"))
+-- Wallpaper
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(noctalia .. "panel-toggle wallpaper"))
 
---lock screen (hypridle.conf turns this into hyprlock)
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
+-- Lock screen and power menu
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctalia .. "session lock"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(noctalia .. "panel-toggle session"))
 
 
 ----------------------
@@ -319,4 +254,18 @@ hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
     suppress_event = "maximize",
+})
+
+-- Noctalia animates its own bar and panels; Hyprland animating them too looks doubled
+hl.layer_rule({
+    name    = "noctalia-no-anim",
+    match   = { namespace = "^noctalia-" },
+    no_anim = true,
+})
+
+-- Noctalia's settings window floats instead of tiling
+hl.window_rule({
+    name  = "noctalia-settings-float",
+    match = { class = "dev.noctalia.Noctalia" },
+    float = true,
 })

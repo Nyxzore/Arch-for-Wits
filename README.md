@@ -27,7 +27,6 @@ install.sh        runs the steps in lib/ in order
 lib/              the install steps (packages, system settings, desktop, PostgreSQL, IDEs)
 packages/         pacman packages, one per line ("#" for comments), grouped by course
 config/           mirrors ~/.config: every file here is copied to the same path there
-bin/              scripts installed to ~/.local/bin
 system/           system-wide files (Firefox policy)
 assets/           default wallpaper
 ```

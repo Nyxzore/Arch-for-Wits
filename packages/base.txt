@@ -4,9 +4,6 @@ base-devel
 curl
 openssh
 unzip
-meson
-cpio
-pkgconf
 brightnessctl
 
 # Audio

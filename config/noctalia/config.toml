@@ -1,0 +1,40 @@
+# arch4wits defaults. Changes made in Noctalia's settings window go to
+# ~/.local/state/noctalia/settings.toml and win over this file.
+
+[theme]
+mode             = "dark"
+source           = "wallpaper" # colours follow the wallpaper
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+enable_builtin_templates = true
+# hyprland: window borders; kitty: terminal colours (fastfetch uses them); luciole: file manager
+builtin_ids = ["hyprland", "kitty", "luciole"]
+
+[wallpaper]
+directory = "~/Pictures/wallpapers"
+
+[wallpaper.default]
+path = "~/Pictures/wallpapers/wallpaper.png"
+
+[shell]
+polkit_agent = true # password pop-ups for apps that need admin rights
+
+# Defining any idle behavior turns off Noctalia's built-in ones, so all three are set here
+[idle.behavior.lock]
+timeout = 300
+action  = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 600
+action  = "screen_off"
+enabled = true
+
+[idle.behavior.suspend]
+timeout = 1800
+action  = "lock_and_suspend"
+enabled = true
+
+[shell.window_switcher]
+style = "grid" # ALT+Tab: all open windows as a grid of live previews

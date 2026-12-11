@@ -38,9 +38,16 @@ install_tarball() {
         return 1
     fi
     echo "$algo match, setting up $label"
-    mkdir -p "$HOME/.local/opt"
-    tar -xzf "$file" -C "$HOME/.local/opt"
-    rm -f "$file"
+    # Unpack in the temp folder, then move into place in one step: an interrupted unpack
+    # must not leave a half-finished folder that later runs mistake for a finished install
+    local unpacked="$A4W_TMP/unpacked"
+    rm -rf "$unpacked" && mkdir -p "$unpacked" "$HOME/.local/opt"
+    tar -xzf "$file" -C "$unpacked" && rm -f "$file" || return 1
+    local dir
+    for dir in "$unpacked"/*; do
+        rm -rf "$HOME/.local/opt/${dir##*/}" # leftover of an earlier interrupted install
+        mv "$dir" "$HOME/.local/opt/"
+    done
 }
 
 # write_desktop_entry <id> <name> <exec path> <icon path>

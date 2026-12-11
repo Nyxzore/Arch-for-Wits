@@ -2,21 +2,17 @@
 hyprland
 hyprpicker
 hyprshot
-hyprpm
-hyprlock
-hypridle
-hyprpolkitagent # password pop-ups
+
+# Noctalia: bar, launcher, notifications, wallpaper, colours, lock screen, idle, password pop-ups
+noctalia
+upower # battery and power profiles in the bar
 
 kitty
-wofi
 luciole # file manager
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland # screen sharing
-quickshell
 
 noto-fonts
 noto-fonts-emoji
 fastfetch
-imagemagick
-matugen
 firefox
