@@ -8,7 +8,7 @@ output_path = "~/.cache/matugen/hypr-colors.lua"
 post_hook   = "hyprctl reload >/dev/null 2>&1 || true"
 
 # kitty -- palette slots 17-19 (used by fastfetch); SIGUSR1 makes every kitty reload its config
-# install.sh adds "include ~/.cache/matugen/kitty-colors.conf" to ~/.config/kitty/kitty.conf
+# the installer (lib/desktop.sh) adds "include ~/.cache/matugen/kitty-colors.conf" to ~/.config/kitty/kitty.conf
 [templates.kitty]
 input_path  = "~/.config/matugen/templates/kitty-colors.conf"
 output_path = "~/.cache/matugen/kitty-colors.conf"

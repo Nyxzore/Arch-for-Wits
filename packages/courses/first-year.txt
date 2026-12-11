@@ -1,0 +1,19 @@
+# Introduction to Algorithms and Programming
+code
+nano
+vim
+
+python
+python-pip
+gcc
+gdb
+
+# Basic Computer Organisation
+
+# Introduction to Data Structures and Algorithms
+qtcreator
+qt6-multimedia-ffmpeg
+make
+cmake
+
+# Discrete Computational Structures

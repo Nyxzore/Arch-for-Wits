@@ -1,0 +1,13 @@
+# Database Fundamentals (set up by lib/postgres.sh)
+postgresql
+
+# Mobile Computing (Eclipse and Android Studio are installed by lib/ides.sh)
+jdk-openjdk
+
+# Computer Networks
+bind
+tcpdump
+net-tools
+wireshark-qt
+
+# Analysis of Algorithms

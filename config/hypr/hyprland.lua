@@ -43,6 +43,10 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs-wallpaperpicker")
 
+    -- password pop-up for apps that need admin rights, and idle -> lock/screen off/suspend
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("hypridle")
+
     -- Load plugins. hyprpm reload exits with an error when plugins aren't built yet
     -- (first login) or were built for an older Hyprland (after an update), so only
     -- then open the setup window, which runs hyprpm update and rebuilds them.
@@ -57,6 +61,13 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+
+-- install.sh puts qs-wallpaperpicker in ~/.local/bin; make sure Hyprland finds it however
+-- it was started (not only from a bash login that read ~/.bashrc)
+local local_bin = os.getenv("HOME") .. "/.local/bin"
+if not (":" .. (os.getenv("PATH") or "") .. ":"):find(":" .. local_bin .. ":", 1, true) then
+    hl.env("PATH", local_bin .. ":" .. (os.getenv("PATH") or "/usr/local/bin:/usr/bin"))
+end
 
 -- Java apps (Android Studio, Eclipse) show blank grey windows on tiling
 -- window managers without this (see the Arch Wiki "Android" page)
@@ -293,6 +304,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 
 --wallpaper
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs-wallpaperpicker toggle"))
+
+--lock screen (hypridle.conf turns this into hyprlock)
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 
 
 ----------------------

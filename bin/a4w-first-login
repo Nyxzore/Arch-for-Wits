@@ -1,0 +1,14 @@
+#!/bin/bash
+# Builds and enables the Hyprland plugins (hyprexpo).
+# Hyprland opens this in a kitty window on first login and after Hyprland updates,
+# whenever "hyprpm reload" fails (see autostart in ~/.config/hypr/hyprland.lua).
+echo -e "\e[32mSetting up Hyprland plugins (first login and after Hyprland updates)\e[0m"
+if hyprpm update &&
+   { hyprpm list | grep -q hyprexpo || hyprpm add https://github.com/sandwichfarm/hyprexpo; } &&
+   hyprpm enable hyprexpo &&
+   hyprpm reload -n; then
+    echo -e "\e[32mDone! ALT+Tab now opens the workspace overview.\e[0m"
+else
+    echo -e "\e[31mPlugin setup failed. It will try again on your next login.\e[0m"
+fi
+read -rp "Press Enter to close"

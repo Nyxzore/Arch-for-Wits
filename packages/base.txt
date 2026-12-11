@@ -1,0 +1,17 @@
+# System packages: one package per line, "#" starts a comment
+sof-firmware
+base-devel
+curl
+openssh
+unzip
+meson
+cpio
+pkgconf
+brightnessctl
+
+# Audio
+pipewire
+pipewire-jack
+wireplumber
+pipewire-pulse
+pipewire-alsa

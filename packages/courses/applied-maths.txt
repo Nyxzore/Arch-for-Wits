@@ -1,0 +1,6 @@
+# Scientific Computing (I|II)
+jupyter-notebook
+
+# Mathematical Methods and Modelling (I|II)
+
+# Mechanics (I|II)

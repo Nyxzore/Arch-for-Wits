@@ -1,0 +1,22 @@
+# Hyprland desktop
+hyprland
+hyprpicker
+hyprshot
+hyprpm
+hyprlock
+hypridle
+hyprpolkitagent # password pop-ups
+
+kitty
+wofi
+luciole # file manager
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland # screen sharing
+quickshell
+
+noto-fonts
+noto-fonts-emoji
+fastfetch
+imagemagick
+matugen
+firefox
