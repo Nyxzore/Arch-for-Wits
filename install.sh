@@ -27,6 +27,7 @@ done
 install_packages          # lib/packages.sh (exits if pacman fails)
 setup_wireshark           # lib/system.sh
 setup_firefox_policy
+setup_bluetooth
 
 deploy_dotfiles           # lib/desktop.sh
 setup_autostart

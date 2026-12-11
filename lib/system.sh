@@ -12,3 +12,8 @@ setup_firefox_policy() {
         sudo install -Dm644 "$REPO_DIR/system/firefox-policies.json" /etc/firefox/policies/policies.json
     fi
 }
+
+setup_bluetooth() {
+    # Arch installs the Bluetooth service switched off; --now starts it without a reboot
+    sudo systemctl enable --now bluetooth
+}

@@ -3,7 +3,7 @@
 **Unofficial student project.** Arch for Wits is a personal project by a Wits student. It is not
 made, endorsed or supported by the University of the Witwatersrand.
 
-Project: https://github.com/Nyxzore/Arch-for-Wits
+Project: https://github.com/Nyxzore/a4w
 
 ## Wallpapers
 

@@ -14,11 +14,11 @@ sudo pacman -S git
 ```
 
 ```sh
-git clone https://github.com/Nyxzore/Arch-for-Wits
+git clone https://github.com/Nyxzore/a4w
 ```
 
 ```sh
-bash Arch-for-Wits/install.sh
+bash a4w/install.sh
 ```
 
 If you run into issues during this setup contact 2950668@students.wits.ac.za with subject Arch-for-Wits

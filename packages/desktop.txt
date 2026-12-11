@@ -6,6 +6,8 @@ hyprshot
 # Noctalia: bar, launcher, notifications, wallpaper, colours, lock screen, idle, password pop-ups
 noctalia
 upower # battery and power profiles in the bar
+bluez # Bluetooth (Noctalia's Bluetooth panel talks to it)
+bluez-utils # bluetoothctl
 
 kitty
 luciole # file manager
